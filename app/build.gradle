@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'cafe.fuzei.pos'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'cafe.fuzei.pos'
+        minSdk 21          // Android 5.0 ขึ้นไป (Sunmi รุ่นเก่าลงได้)
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0.${runNo}"
+    }
+
+    // ใช้กุญแจเดิมทุกครั้ง เพื่อให้ลงทับ (อัปเดต) แอปเดิมได้โดยไม่ต้องลบ
+    signingConfigs {
+        shop {
+            storeFile file('fuzei.keystore')
+            storeType 'pkcs12'
+            storePassword 'fuzeipos'
+            keyAlias 'fuzei'
+            keyPassword 'fuzeipos'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shop
+        }
+        debug {
+            signingConfig signingConfigs.shop
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
