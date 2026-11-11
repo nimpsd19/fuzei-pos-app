@@ -1,0 +1,1 @@
+# fuzei-pos-app
