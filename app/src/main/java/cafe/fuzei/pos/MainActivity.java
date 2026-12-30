@@ -50,7 +50,7 @@ import java.io.File;
  */
 public class MainActivity extends Activity {
 
-    static final String DEFAULT_URL = "https://fuzeicafepos.netlify.app/";
+    static final String DEFAULT_URL = "https://fuzei-pos-web.nim-arkharnthai.workers.dev/";
     static final int REQ_FILE = 11, REQ_GEO = 12, REQ_BT = 13;
 
     WebView web;
@@ -68,7 +68,13 @@ public class MainActivity extends Activity {
     }
 
     String posUrl() {
-        return prefs().getString("url", DEFAULT_URL);
+        String u = prefs().getString("url", DEFAULT_URL);
+        // ย้ายจาก Netlify มา Cloudflare แล้ว ถ้ายังจำลิงก์เก่าไว้ ให้ใช้ลิงก์ใหม่แทนเอง
+        if (u == null || u.contains("fuzeicafepos.netlify.app")) {
+            u = DEFAULT_URL;
+            prefs().edit().putString("url", u).apply();
+        }
+        return u;
     }
 
     int paperMm() {

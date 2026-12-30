@@ -1,6 +1,6 @@
 # Fuzei POS – แอปสำหรับเครื่อง Sunmi
 
-แอป Android ที่เปิดหน้า POS (https://fuzeicafepos.netlify.app) ในตัว
+แอป Android ที่เปิดหน้า POS (https://fuzei-pos-web.nim-arkharnthai.workers.dev) ในตัว
 และพิมพ์ใบเสร็จลง **เครื่องพิมพ์ในตัวของ Sunmi** ได้โดยตรง (เต็มกระดาษ 80 มม. ไม่มีหน้าต่างพิมพ์ ไม่มีโฆษณา)
 
 - รองรับ Android 5.0 ขึ้นไป (Sunmi T1 / T2 / T2 mini รุ่นเก่าลงได้)
